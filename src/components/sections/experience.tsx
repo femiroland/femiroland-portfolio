@@ -1,3 +1,5 @@
+"use client";
+
 import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
@@ -8,10 +10,11 @@ import { usePreloader } from "../preloader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ExperienceSection = () => {
+  // Don't render an empty experience section.
+  if (EXPERIENCE.length === 0) return null;
+
   return (
-    <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-[120vh] py-20"
-    >
+    <SectionWrapper className="flex flex-col items-center justify-center min-h-[120vh] py-20">
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
@@ -21,7 +24,6 @@ const ExperienceSection = () => {
         />
 
         <div className="flex flex-col gap-8 md:gap-12 relative">
-          {/* Connector Line - simplified to a subtle border */}
           <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-px bg-border hidden md:block -translate-x-1/2" />
 
           {EXPERIENCE.map((exp, index) => (
@@ -39,12 +41,12 @@ const ExperienceCard = ({
   experience,
   index,
 }: {
-  experience: (typeof EXPERIENCE)[0];
+  experience: (typeof EXPERIENCE)[number];
   index: number;
 }) => {
   const { isLoading } = usePreloader();
+
   return (
-    // under preloader: no hidden start style so server html shows the text; remount -> reveal as before
     <motion.div
       key={isLoading ? "static" : "reveal"}
       initial={isLoading ? false : { opacity: 0, y: 20 }}
@@ -73,12 +75,15 @@ const ExperienceCard = ({
                 {experience.company}
               </div>
             </div>
+
             <ol className="relative flex flex-col gap-2.5 md:items-end">
               {experience.periods.length > 1 && (
                 <span className="absolute left-[3.5px] md:left-auto md:right-[3.5px] top-2 bottom-2 w-px bg-border" />
               )}
+
               {experience.periods.map((p, i) => {
                 const active = p.end === "Present";
+
                 return (
                   <li
                     key={i}
@@ -91,6 +96,7 @@ const ExperienceCard = ({
                       {active && (
                         <span className="absolute inset-0 rounded-full bg-emerald-500/60 motion-safe:animate-ping" />
                       )}
+
                       <span
                         className={cn(
                           "relative size-2 rounded-full",
@@ -100,6 +106,7 @@ const ExperienceCard = ({
                         )}
                       />
                     </span>
+
                     {p.start} - {p.end}
                   </li>
                 );
@@ -107,6 +114,7 @@ const ExperienceCard = ({
             </ol>
           </div>
         </CardHeader>
+
         <CardContent className="space-y-6">
           <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
             {experience.description.map((point, i) => (
@@ -117,13 +125,15 @@ const ExperienceCard = ({
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
               const skill = SKILLS[skillName as SkillNames];
+
+              if (!skill) return null;
+
               return (
                 <Badge
                   key={skillName}
                   variant="outline"
                   className="gap-1.5 text-xs font-normal text-muted-foreground bg-secondary/30 border-transparent"
                 >
-                  {/* mono until card hover -> less noise across 10+ logos */}
                   <img
                     src={skill.icon}
                     alt=""
