@@ -1,50 +1,40 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
-  description: {
-    long: "Naresh Khatri, a full stack web developer. Projects include StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts and Kanbi.",
-    short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
-  },
-  keywords: [
-    "Naresh",
-    "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "StoreKit",
-    "unottr",
-    "Coding Ducks",
-    "Gumbalup",
-    "PeakPosts",
-    "Kanbi",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
-  ],
-  author: "Naresh Khatri",
-  // hero line; reused as Person.description + llms.txt summary
-  tagline: "A Full Stack Web Developer",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
+  title: "Femi Roland | Software Developer",
 
-  // for github stars button
-  githubUsername: "naresh-khatri",
+  description: {
+    long: "Femi Roland is a software developer building interactive web experiences and digital products. Explore Wally, Waya and Stash.",
+    short: "Software developer building interactive web experiences and digital products.",
+  },
+
+  keywords: [
+    "Femi Roland",
+    "software developer",
+    "frontend developer",
+    "web development",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Tailwind CSS",
+  ],
+
+  author: "Femi Roland",
+  email: "YOUR_EMAIL_HERE",
+  site: "https://femiroland.online",
+
+  githubUsername: "femiroland",
   githubRepo: "3d-portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
-  portfoliosHere: "https://portfolios.here/naresh-khatri",
+
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    twitter: "https://x.com/thefemiroland",
+    linkedin: "https://www.linkedin.com/in/femiroland/",
+    instagram: "",
+    facebook: "",
+    github: "https://github.com/femiroland",
   },
 };
+
 export { config };
