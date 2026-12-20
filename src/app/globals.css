@@ -250,3 +250,9 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
   }
 }
+/* Compact layout on phones only */
+@media screen and (max-width: 767px) {
+  html {
+    zoom: 0.7;
+  }
+}
