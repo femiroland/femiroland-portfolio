@@ -1,22 +1,25 @@
 "use client";
-import { ChevronRight, Loader2 } from "lucide-react";
+
 import React from "react";
+import { ChevronRight, Loader2 } from "lucide-react";
+import { z } from "zod";
+
 import { Label } from "./ui/label";
 import { Input } from "./ui/ace-input";
 import { Textarea } from "./ui/ace-textarea";
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { useRouter } from "next/navigation";
-import { z } from "zod";
 
 const formSchema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  fullName: z.string().trim().min(2, "Full name must be at least 2 characters"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  message: z.string().trim().min(10, "Message must be at least 10 characters"),
 });
 
-type FieldErrors = Partial<Record<keyof z.infer<typeof formSchema>, string>>;
+type FieldErrors = Partial<
+  Record<keyof z.infer<typeof formSchema>, string>
+>;
 
 const ContactForm = () => {
   const [fullName, setFullName] = React.useState("");
@@ -26,114 +29,172 @@ const ContactForm = () => {
   const [errors, setErrors] = React.useState<FieldErrors>({});
 
   const { toast } = useToast();
-  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrors({});
 
-    const result = formSchema.safeParse({ fullName, email, message });
+    const result = formSchema.safeParse({
+      fullName,
+      email,
+      message,
+    });
+
     if (!result.success) {
       const fieldErrors: FieldErrors = {};
+
       result.error.issues.forEach((issue) => {
         const field = issue.path[0] as keyof FieldErrors;
-        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+
+        if (!fieldErrors[field]) {
+          fieldErrors[field] = issue.message;
+        }
       });
+
       setErrors(fieldErrors);
       return;
     }
 
     setLoading(true);
+
     try {
       const res = await fetch("/api/send", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, message }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(result.data),
       });
+
+      const data = await res.json().catch(() => ({}));
+
       if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error || `Request failed (${res.status})`);
+        throw new Error(data.error || "Unable to send your message.");
       }
+
       toast({
-        title: "Thank you!",
-        description: "I'll get back to you as soon as possible.",
+        title: "Message sent",
+        description: "Thanks for reaching out. I'll get back to you soon.",
         variant: "default",
-        className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
+        className: "top-0 mx-auto fixed md:top-4 md:right-4",
       });
-      setLoading(false);
+
       setFullName("");
       setEmail("");
       setMessage("");
-      const timer = setTimeout(() => {
-        router.push("/");
-        clearTimeout(timer);
-      }, 1000);
-    } catch (err) {
+    } catch (error) {
       toast({
-        title: "Error",
-        description: "Something went wrong! Please try again.",
-        className: cn(
-          "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
-        ),
+        title: "Message not sent",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
         variant: "destructive",
+        className: "top-0 fixed md:top-4 md:right-4",
       });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+
   return (
-    <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit} aria-busy={loading}>
-      <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
+    <form
+      className="mx-auto w-full sm:mt-4"
+      onSubmit={handleSubmit}
+      aria-busy={loading}
+      noValidate
+    >
+      <div className="mb-4 flex flex-col gap-4 md:flex-row">
         <LabelInputContainer>
           <Label htmlFor="fullname">Full name</Label>
           <Input
             id="fullname"
-            placeholder="Your Name"
+            name="fullName"
+            placeholder="Your name"
             type="text"
+            autoComplete="name"
             value={fullName}
-            onChange={(e) => { setFullName(e.target.value); setErrors((p) => ({ ...p, fullName: undefined })); }}
+            disabled={loading}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              setErrors((prev) => ({ ...prev, fullName: undefined }));
+            }}
+            aria-invalid={!!errors.fullName}
           />
-          {errors.fullName && <p className="text-sm text-red-500">{errors.fullName}</p>}
+          {errors.fullName && (
+            <p className="text-sm text-red-500" role="alert">
+              {errors.fullName}
+            </p>
+          )}
         </LabelInputContainer>
-        <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">Email Address</Label>
+
+        <LabelInputContainer>
+          <Label htmlFor="email">Email address</Label>
           <Input
             id="email"
+            name="email"
             placeholder="you@example.com"
             type="email"
+            autoComplete="email"
             value={email}
-            onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: undefined })); }}
+            disabled={loading}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrors((prev) => ({ ...prev, email: undefined }));
+            }}
+            aria-invalid={!!errors.email}
           />
-          {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
+          {errors.email && (
+            <p className="text-sm text-red-500" role="alert">
+              {errors.email}
+            </p>
+          )}
         </LabelInputContainer>
       </div>
-      <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">Your Message</Label>
+
+      <div className="mb-4 grid w-full gap-2">
+        <Label htmlFor="content">Your message</Label>
         <Textarea
-          placeholder="Tell me about about your project,"
           id="content"
+          name="message"
+          placeholder="Tell me about your project or opportunity..."
           value={message}
-          onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
+          disabled={loading}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            setErrors((prev) => ({ ...prev, message: undefined }));
+          }}
+          aria-invalid={!!errors.message}
         />
-        {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
+
+        {errors.message && (
+          <p className="text-sm text-red-500" role="alert">
+            {errors.message}
+          </p>
+        )}
+
         <p className="text-sm text-muted-foreground">
-          I&apos;ll never share your data with anyone else. Pinky promise!
+          Your information will only be used to respond to your message.
         </p>
       </div>
+
       <Button
         disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+        className="group/btn relative block h-11 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:from-zinc-900 dark:to-zinc-900"
         type="submit"
       >
         {loading ? (
-          <div className="flex items-center justify-center">
+          <span className="flex items-center justify-center">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Please wait</p>
-          </div>
+            Sending message...
+          </span>
         ) : (
-          <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
-          </div>
+          <span className="flex items-center justify-center">
+            Send message
+            <ChevronRight className="ml-3 h-4 w-4" />
+          </span>
         )}
+
         <BottomGradient />
       </Button>
     </form>
@@ -150,7 +211,7 @@ const LabelInputContainer = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("flex flex-col space-y-2 w-full", className)}>
+    <div className={cn("flex w-full flex-col space-y-2", className)}>
       {children}
     </div>
   );
@@ -159,8 +220,9 @@ const LabelInputContainer = ({
 const BottomGradient = () => {
   return (
     <>
-      <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-brand to-transparent" />
-      <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent orange-400 to-transparent" />
+      <span className="absolute inset-x-0 -bottom-px block h-px bg-gradient-to-r from-transparent via-brand to-transparent opacity-0 transition duration-500 group-hover/btn:opacity-100" />
+
+      <span className="absolute inset-x-10 -bottom-px mx-auto block h-px w-1/2 bg-gradient-to-r from-transparent via-orange-400 to-transparent opacity-0 blur-sm transition duration-500 group-hover/btn:opacity-100" />
     </>
   );
 };
