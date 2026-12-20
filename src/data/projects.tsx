@@ -6,11 +6,9 @@ import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
+
 const BASE_PATH = "/assets/projects-screenshots";
 
-// Renders a brand SVG from /public as a monochrome glyph that inherits the
-// surrounding text color (the skill dock styles every icon via currentColor),
-// so full-color marks like Mistral flatten to match the rest of the set.
 const MaskIcon = ({ src, title }: { src: string; title?: string }) => (
   <span
     role="img"
@@ -38,24 +36,25 @@ const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
         <Link
           className="font-mono underline flex gap-2"
           rel="noopener"
-          target="_new"
+          target="_blank"
           href={live}
         >
-          <Button variant={"default"} size={"sm"}>
+          <Button variant="default" size="sm">
             Visit Website
             <ArrowUpRight className="ml-3 w-5 h-5" />
           </Button>
         </Link>
       )}
+
       {repo && repo !== "#" && (
         <Link
           className="font-mono underline flex gap-2"
           rel="noopener"
-          target="_new"
+          target="_blank"
           href={repo}
         >
-          <Button variant={"default"} size={"sm"}>
-            Github
+          <Button variant="default" size="sm">
+            GitHub
             <ArrowUpRight className="ml-3 w-5 h-5" />
           </Button>
         </Link>
@@ -70,14 +69,14 @@ export type Skill = {
   fg: string;
   icon: ReactNode;
 };
-// Brand chips sourced from thesvg CLI mono SVGs in /public/assets/logos,
-// rendered via MaskIcon so each one inherits the dock's currentColor.
+
 const brand = (title: string, file: string): Skill => ({
   title,
   bg: "black",
   fg: "white",
   icon: <MaskIcon src={`/assets/logos/${file}`} title={title} />,
 });
+
 const PROJECT_SKILLS = {
   next: brand("Next.js", "nextdotjs-mono.svg"),
   chakra: brand("Chakra UI", "chakra-ui-mono.svg"),
@@ -89,7 +88,6 @@ const PROJECT_SKILLS = {
   express: brand("Express", "express-mono.svg"),
   reactQuery: brand("React Query", "react-query-mono.svg"),
   shadcn: brand("shadcn/ui", "shadcn-ui-mono.svg"),
-  // Not in the thesvg registry — keep the existing custom logo.
   aceternity: {
     title: "Aceternity",
     bg: "black",
@@ -98,7 +96,6 @@ const PROJECT_SKILLS = {
   },
   tailwind: brand("Tailwind", "tailwind-css-mono.svg"),
   docker: brand("Docker", "docker-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
   yjs: {
     title: "Y.js",
     bg: "black",
@@ -124,10 +121,8 @@ const PROJECT_SKILLS = {
   hono: brand("Hono", "hono-mono.svg"),
   redis: brand("Redis / BullMQ", "redis-mono.svg"),
   cloudflare: brand("Cloudflare", "cloudflare-mono.svg"),
-  // React Native reuses the React mark.
   reactNative: brand("React Native", "react-mono.svg"),
   betterAuth: brand("Better Auth", "better-auth-mono.svg"),
-  // Not in the thesvg registry — keep the text marks.
   zustand: {
     title: "Zustand",
     bg: "black",
@@ -146,13 +141,10 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <span className="text-xs font-bold">Hp</span>,
   },
-  // React Flow ships under the xyflow brand.
   reactFlow: brand("React Flow", "xyflow-mono.svg"),
   codemirror: brand("CodeMirror", "codemirror-mono.svg"),
-  // "Satori / sharp" — uses the sharp mark.
   satori: brand("Satori / sharp", "sharp-mono.svg"),
   turborepo: brand("Turborepo", "turborepo-mono.svg"),
-  // Vercel AI SDK uses the Vercel mark.
   aiSDK: brand("Vercel AI SDK", "vercel-mono.svg"),
   anthropic: brand("Anthropic Claude", "anthropic-mono.svg"),
   mistral: brand("Mistral AI", "mistral-ai-mono.svg"),
@@ -162,14 +154,12 @@ const PROJECT_SKILLS = {
   sqlite: brand("SQLite", "sqlite-mono.svg"),
   ffmpeg: brand("FFmpeg", "ffmpeg-mono.svg"),
   ollama: brand("Ollama", "ollama-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
   nextIntl: {
     title: "next-intl",
     bg: "black",
     fg: "white",
     icon: <span className="text-xs font-bold">i18n</span>,
   },
-  // Not in the thesvg registry — keep the text marks.
   expo: {
     title: "Expo",
     bg: "black",
@@ -183,6 +173,7 @@ const PROJECT_SKILLS = {
     icon: <span className="text-xs font-bold">MCP</span>,
   },
 };
+
 export type Project = {
   id: string;
   category: string;
@@ -194,25 +185,25 @@ export type Project = {
   github?: string;
   live: string;
 };
+
 const projects: Project[] = [
   {
     id: "wally",
     category: "Fintech · Prototype",
     title: "Wally",
-    src: "/assets/projects-screenshots/wally/IMG_4824.jpeg",
-screenshots: ["IMG_4824.jpeg"],
+    src: `${BASE_PATH}/wally/IMG_4824.jpeg`,
+    screenshots: ["IMG_4824.jpeg"],
     skills: {
       frontend: [PROJECT_SKILLS.js],
       backend: [],
     },
-    live: "https://github.com/femiroland/wally-prototype",
+    live: "https://wally-prototype.vercel.app",
     github: "https://github.com/femiroland/wally-prototype",
     get content() {
       return (
         <p>
-          A crypto-to-naira swap platform prototype.
-          Customers swap directly with the platform,
-          rather than with third-party vendors.
+          A fintech product prototype exploring a modern digital wallet and
+          username-based payment experience.
         </p>
       );
     },
@@ -221,19 +212,19 @@ screenshots: ["IMG_4824.jpeg"],
     id: "waya",
     category: "Payments · Pilot",
     title: "Waya",
-    src: "/assets/projects-screenshots/waya/IMG_4826.jpeg",
-screenshots: ["IMG_4826.jpeg"],
+    src: `${BASE_PATH}/waya/IMG_4826.jpeg`,
+    screenshots: ["IMG_4826.jpeg"],
     skills: {
       frontend: [PROJECT_SKILLS.js],
       backend: [],
     },
-    live: "https://waya-web-git-waya-v1-wayaglobal.vercel.app/",
+    live: "https://waya-web-one.vercel.app",
     github: "https://github.com/femiroland/Waya-web",
     get content() {
       return (
         <p>
-          A Nigerian payments platform starting with
-          airtime, data, electricity and other bill payments.
+          A Nigerian payments platform starting with airtime, data,
+          electricity and other essential bill payment services.
         </p>
       );
     },
@@ -242,18 +233,18 @@ screenshots: ["IMG_4826.jpeg"],
     id: "stash",
     category: "Personal finance",
     title: "Stash",
-    src: "/assets/projects-screenshots/stash/IMG_4825.jpeg",
-screenshots: ["IMG_4825.jpeg"],
+    src: `${BASE_PATH}/stash/IMG_4825.jpeg`,
+    screenshots: ["IMG_4825.jpeg"],
     skills: {
       frontend: [PROJECT_SKILLS.js],
       backend: [],
     },
-    live: "https://stash-v1-sable.vercel.app/",
+    live: "https://stash-v1-sable.vercel.app",
     get content() {
       return (
         <p>
-          A personal finance dashboard for tracking
-          balances and transactions.
+          A personal finance dashboard concept for tracking balances,
+          transactions and everyday money activity.
         </p>
       );
     },
