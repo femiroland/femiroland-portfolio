@@ -47,7 +47,6 @@ export const SKILLS: Record<SkillNames, Skill> = {
     label: "JavaScript",
     shortDescription: "JavaScript for interactive web experiences.",
 color: "#b0b0b0",
-    color: "#f0db4f",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
     keyboardIcon: "/assets/keyboard/logos/js.svg",
     keyboardColor: "#222222",
@@ -300,7 +299,7 @@ export type Experience = {
   skills: SkillNames[];
 };
 
-export const EXPERIENCE: Experience[] = [
+export const EXPERIENCE: Experience[] = [];
   {
     id: 1,
     periods: [
