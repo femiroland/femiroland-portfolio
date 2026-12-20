@@ -18,7 +18,7 @@ const config = {
   ],
 
   author: "Femi Roland",
-  email: "YOUR_EMAIL_HERE",
+  email: "mailto:thefemiroland@gmail.com",
   site: "https://femiroland.online",
 
   githubUsername: "femiroland",
