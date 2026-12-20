@@ -66,7 +66,7 @@ const personJsonLd = {
     config.social.linkedin,
     config.social.twitter,
     config.social.instagram,
-  ].filter(Boolean),
+  ],
 };
 
 export default function RootLayout({
@@ -88,9 +88,7 @@ export default function RootLayout({
         <link rel="me" href={config.social.github} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         {process.env.UMAMI_SITE_ID && (
           <Script
