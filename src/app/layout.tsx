@@ -10,15 +10,12 @@ import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
 
-/* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
- * on <html>). Everything that isn't a heading inherits this. */
 const spaceGroteskSans = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-/* Heading font — Unbounded, bound to --font-display and applied to h1–h6. */
 const unbounded = Unbounded({
   subsets: ["latin"],
   variable: "--font-display",
@@ -26,7 +23,6 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -59,19 +55,18 @@ export const metadata: Metadata = {
   },
 };
 
-// sameAs = profiles linked in hero/footer
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
   url: config.site,
-  description: config.tagline,
+  description: config.description.short,
   sameAs: [
     config.social.github,
     config.social.linkedin,
     config.social.twitter,
     config.social.instagram,
-  ],
+  ].filter(Boolean),
 };
 
 export default function RootLayout({
@@ -90,10 +85,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
+        <link rel="me" href={config.social.github} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd),
+          }}
         />
         {process.env.UMAMI_SITE_ID && (
           <Script
