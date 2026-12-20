@@ -199,8 +199,8 @@ const projects: Project[] = [
     id: "wally",
     category: "Fintech · Prototype",
     title: "Wally",
-    src: "/assets/projects-screenshots/wally/landing.png",
-    screenshots: ["landing.png"],
+    src: "/assets/projects-screenshots/wally/IMG_4824.jpeg",
+screenshots: ["IMG_4824.jpeg"],
     skills: {
       frontend: [PROJECT_SKILLS.js],
       backend: [],
