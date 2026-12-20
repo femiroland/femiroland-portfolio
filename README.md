@@ -1,68 +1,69 @@
 <div align="center">
 
-# 🚀 Femi Roland 3D Portfolio
+FEMI ROLAND
+
+SOFTWARE DEVELOPER · PRODUCT BUILDER
+
+<img src="readme-assets/portfolio-hero.svg" width="100%" alt="Femi Roland — Software Developer and Product Builder" />
+</div>
+
+⸻
+
+01 / PROFILE
+
+I’m Femi Roland, a software developer and product builder interested in engineering, financial technology and building digital businesses.
+
+I work across the product development process — from exploring an idea and designing its interface to developing functional prototypes and deploying products.
+
+My interests include software engineering, fintech infrastructure, web applications and emerging technologies.
+
+02 / TECHNOLOGY
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,nodejs,git,github,vercel&theme=dark" />
+</div>
+
+Core technologies
+
+* Languages: JavaScript, TypeScript, HTML, CSS
+* Frameworks: React, Next.js
+* Styling: Tailwind CSS
+* Tools: Git, GitHub, Vercel
+* Interests: APIs, software architecture, fintech and product engineering
+
+03 / SELECTED WORK
+
+PRODUCT	DESCRIPTION	ACCESS
+WAYA	Nigerian payments and financial services infrastructure, starting with utilities and bill payments.	Preview
+WALLY	A fintech product prototype exploring modern digital financial experiences.	Source
+STASH	A personal finance dashboard prototype.	Live
+TELLYSMS	A messaging product interface prototype.	Live
+
+04 / DEVELOPMENT PROCESS
+
+<div align="center">
+<img src="readme-assets/product-workflow.svg" width="100%" alt="Discover, design, engineer and deploy" />
+</div>
+
+05 / EXPERIENCE
+
+Sacvin Nigeria
+Sales & Business Development Associate
+
+Working across business development, prospect engagement and commercial growth.
+
+06 / CURRENT DIRECTION
+
+Building digital products, improving my engineering capabilities and exploring opportunities at the intersection of software, finance and technology.
+
+⸻
 
 <div align="center">
 
-<img src="assets/portfolio-hero.svg" width="100%" alt="Femi Roland — frontend developer and product builder" />
+LET’S BUILD SOMETHING.
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-Visit%20site-111111?style=for-the-badge)](https://femiroland-portfolio.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-femiroland-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/femiroland)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-111111?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/femiroland/)
+WEBSITE · GITHUB · LINKEDIN
+
+FEMI ROLAND © 2026
 
 </div>
-
-## About
-
-I build digital products at the intersection of frontend engineering, fintech and entrepreneurship. My focus is on turning ideas into polished, usable interfaces and deployable prototypes.
-
-- **Frontend:** React, Next.js, TypeScript, JavaScript, HTML, CSS and Tailwind CSS
-- **Workflow:** Git, GitHub, Vercel and API integration
-- **Focus:** Fintech interfaces, responsive design and product prototyping
-- **Based in:** Nigeria · Open to remote opportunities
-
-## Selected projects
-
-| Project | Focus | Explore |
-| --- | --- | --- |
-| **Waya** | Utilities and bill-payment fintech infrastructure; pilot-stage product | [Live preview](https://waya-web-git-waya-v1-wayaglobal.vercel.app/) |
-| **Wally** | Fintech product prototype | [Repository](https://github.com/femiroland/wally-prototype) |
-| **Stash** | Personal finance dashboard prototype | [Live demo](https://stash-v1-sable.vercel.app/) |
-| **TellySMS** | Messaging interface prototype | [Live demo](https://tellysms-frontend.vercel.app/) |
-
-## Engineering stack
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,git,github,vercel&theme=dark" alt="HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, Git, GitHub and Vercel" />
-</div>
-
-## Product development workflow
-
-<img src="assets/product-workflow.svg" width="100%" alt="Product workflow: discover, design, build, deploy" />
-
-## Experience
-
-**Sales & Business Development Associate — Sacvin Nigeria**
-
-Business development, prospect engagement and commercial growth support.
-
-## Portfolio source
-
-This repository contains my personal portfolio built with Next.js, TypeScript and Tailwind CSS.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Open `http://localhost:3000` locally.
-
-## Connect
-
-- [Portfolio](https://femiroland-portfolio.vercel.app)
-- [LinkedIn](https://www.linkedin.com/in/femiroland/)
-- [GitHub](https://github.com/femiroland)
-
----
-
-*Portfolio adapted from a forked template. Original attribution and license are retained in the repository.*
