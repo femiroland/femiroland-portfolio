@@ -4,8 +4,6 @@ import { Resend } from "resend";
 import { z } from "zod";
 import React from "react";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMIT_MAX = 3;
@@ -37,12 +35,16 @@ function isRateLimited(ip: string): boolean {
 
 export async function POST(req: Request) {
   try {
-    if (!process.env.RESEND_API_KEY) {
+    const apiKey = process.env.RESEND_API_KEY;
+
+    if (!apiKey) {
       return Response.json(
         { error: "Email service is not configured." },
         { status: 503 }
       );
     }
+
+    const resend = new Resend(apiKey);
 
     const forwardedFor = req.headers.get("x-forwarded-for");
     const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
