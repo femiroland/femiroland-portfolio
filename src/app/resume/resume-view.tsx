@@ -8,9 +8,7 @@ import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
 // Résumé hosted on Google Drive
-const RESUME_PATH =
-  "https://drive.google.com/file/d/12RDqDen4eQH43yfeL5-W-Eq3ykGGzW1o/preview";
-
+const RESUME_PATH = "/Femi-Roland-Resume.pdf";
 export default function ResumeView() {
   return (
     <div className="flex min-h-screen flex-col font-sans">
@@ -39,7 +37,7 @@ export default function ResumeView() {
           </Link>
           <Button>
             <a
-              href="https://drive.google.com/file/d/12RDqDen4eQH43yfeL5-W-Eq3ykGGzW1o/view"
+              href="/Femi-Roland-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="flex gap-2 text-sm transition-colors hover:text-foreground"
