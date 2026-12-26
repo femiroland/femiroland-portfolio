@@ -26,14 +26,14 @@ const config = {
 
   author: "Femi Roland",
   email: "mailto:thefemiroland@gmail.com",
-  site: "https://femiroland.online",
+  site: "https://femiroland.vercel.app",
 
   githubUsername: "femiroland",
   githubRepo: "femiroland-portfolio",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
-  },
+  return this.site + "/og-image.png";
+},
 
   social: {
     twitter: "https://x.com/thefemiroland",
