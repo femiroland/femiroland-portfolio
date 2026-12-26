@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
 // Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
-const RESUME_PATH = "/Naresh_Khatri_Resume.pdf";
+const RESUME_PATH = "/Femi-Roland-Resume.pdf";
 
 export default function ResumeView() {
   return (
@@ -38,10 +38,11 @@ export default function ResumeView() {
           </Link>
           <Button>
             <a
-              href={RESUME_PATH}
-              download
+              href="https://drive.google.com/file/d/12RDqDen4eQH43yfeL5-W-Eq3ykGGzW1o/view"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex gap-2 text-sm transition-colors hover:text-foreground"
-            >
+              >
               <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               Download PDF
             </a>
@@ -60,7 +61,7 @@ export default function ResumeView() {
         >
           <ResumeDoodle
             src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Naresh Khatri — Résumé"
+            title="Femi Roland — Résumé"
           />
         </motion.div>
       </div>
