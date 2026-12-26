@@ -1,11 +1,11 @@
-import ResumeView from "./resume-view";
+import ResumeView from “./resume-view”;
 
 export const metadata = {
-  title: "Résumé | Naresh Khatri",
-  description:
-    "Résumé of Naresh Khatri — Senior Full-Stack Engineer. View online or download the PDF.",
+title: “Résumé | Femi Roland”,
+description:
+“Résumé of Femi Roland — Software Developer. View online or open the PDF.”,
 };
 
 export default function ResumePage() {
-  return <ResumeView />;
+return ;
 }
