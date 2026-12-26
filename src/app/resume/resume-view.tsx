@@ -7,7 +7,7 @@ import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
-// Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
+// Résumé hosted on Google Drive
 const RESUME_PATH =
   "https://drive.google.com/file/d/12RDqDen4eQH43yfeL5-W-Eq3ykGGzW1o/preview";
 
