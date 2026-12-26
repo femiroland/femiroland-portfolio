@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
 // Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
-const RESUME_PATH = "/Femi-Roland-Resume.pdf";
+const RESUME_PATH =
+  "https://drive.google.com/file/d/12RDqDen4eQH43yfeL5-W-Eq3ykGGzW1o/preview";
 
 export default function ResumeView() {
   return (
